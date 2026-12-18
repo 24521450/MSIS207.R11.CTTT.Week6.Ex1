@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import mongoose from 'mongoose';
 import { CreateBucketCommand, DeleteBucketCommand, DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
@@ -69,6 +70,7 @@ test('direct PUT round trip to S3 and metadata persistence in MongoDB', { skip: 
   assert.equal(stored.mediaUrl, signed.mediaUrl);
   assert.equal(stored.size, media.length);
   assert.equal(stored.caption, 'Local verification');
+  if (process.env.TEST_RESULT_PATH) await writeFile(process.env.TEST_RESULT_PATH, JSON.stringify(stored, null, 2));
   assert.deepEqual(Object.keys(stored).sort(), [
     '_id', 'authorUid', 'caption', 'contentType', 'createdAt', 'mediaUrl', 'size', 'updatedAt', 'uploadId',
   ]);
