@@ -4,6 +4,7 @@ import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { createApp } from './app.js';
 import { Post, Upload } from './models.js';
+import { validateMongoUri } from './mongo-uri.js';
 import { createStorage } from './storage.js';
 
 const env = process.env;
@@ -16,10 +17,7 @@ const storage = createStorage({
   endpoint: env.S3_ENDPOINT, region: env.S3_REGION || 'auto', bucket: env.S3_BUCKET,
   accessKeyId: env.S3_ACCESS_KEY_ID, secretAccessKey: env.S3_SECRET_ACCESS_KEY, base: env.MEDIA_BASE_URL,
 });
-const mongoUri = env.MONGODB_URI;
-if (!mongoUri.startsWith('mongodb://') || /authMechanism=mongodb-oidc/i.test(decodeURIComponent(mongoUri))) {
-  throw new Error('Use a direct mongodb:// connection with password or local authentication.');
-}
+const mongoUri = validateMongoUri(env.MONGODB_URI);
 await mongoose.connect(mongoUri);
 await Promise.all([Post.init(), Upload.init()]);
 const app = createApp({
