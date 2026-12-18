@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Studio</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <h1>Media Studio</h1>
+  <p>Upload and publish a photo or short video.</p>
+  <button id="sign-in" type="button">Sign in with Google</button>
+  <button id="sign-out" type="button" hidden>Sign out</button>
+  <form id="composer" hidden>
+    <h2>New post</h2>
+    <label>Photo or video <input required name="media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label>
+    <label>Caption <textarea name="caption" maxlength="500"></textarea></label>
+    <button>Publish</button>
+  </form>
+  <form id="avatar" hidden>
+    <h2>Upload avatar</h2>
+    <label>Avatar image <input required name="avatar" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <button>Upload avatar</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="feed" hidden><h2>Your posts</h2><div id="posts"></div></section>
+</main>
+<script type="module" src="/main.js"></script>
+</html>
